@@ -75,6 +75,7 @@
       <nav aria-label="주요 메뉴" class="mt-3 pt-2.5 border-t border-white/15 flex items-center gap-4 sm:gap-6 text-sm font-bold overflow-x-auto whitespace-nowrap">
         <a href="#draw-section" class="text-white hover:text-amber-300 transition">번호 추첨</a>
         <a href="#stats-section" class="text-blue-100 hover:text-amber-300 transition">당첨 통계</a>
+        <a href="#combo-section" class="text-blue-100 hover:text-amber-300 transition">함께 나온 세트</a>
         <a href="#history-section" class="text-blue-100 hover:text-amber-300 transition">최근 당첨번호</a>
         <a href="#guide-section" class="text-blue-100 hover:text-amber-300 transition">로또 가이드</a>
       </nav>
@@ -93,7 +94,7 @@
         회원가입·결제 없는 <span class="text-amber-300">완전무료</span> <span class="underline decoration-amber-300 underline-offset-4">로또번호</span> 추첨기 · 5게임 모두 무료
       </p>
       <p class="text-sm sm:text-base text-blue-100 mt-1.5 leading-relaxed">
-        동행복권 공식 당첨번호(<span class="js-range">1회~최신 회차</span>)의 번호별 출현 횟수를 가중치로 삼아 무작위로 뽑고, 홀짝·합계가 고른 조합만 보여 드리는 재미용 번호 생성기입니다.
+        동행복권 공식 당첨번호(<span class="js-range">1회~최신 회차</span>)의 번호별 출현 횟수와 함께 자주 나온 번호 세트를 참고해 무작위로 뽑고, 홀짝·합계가 고른 조합만 보여 드리는 재미용 번호 생성기입니다.
       </p>
       <p class="text-xs text-blue-100/85 mt-2">
         ※ 각 번호 아래에 <span class="js-range">1회~최신 회차</span> 총 당첨 횟수(보너스 제외)가 함께 표시됩니다. (재미·참고용이며 당첨을 보장하지 않습니다.)
@@ -244,12 +245,29 @@
       </div>
       <p class="mt-2 text-xs text-slate-500">※ 최근 50회 칸의 숫자는 최근 50회 동안 나온 횟수입니다. 매 회차 추첨은 독립적이라 과거 횟수가 다음 결과를 예측하지는 않습니다.</p>
 
+      <div id="combo-section" class="mt-4 scroll-mt-28">
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900">함께 자주 나온 번호 세트</h3>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-3 leading-relaxed">같은 회차 본번호 6개(보너스 제외) 안에서 함께 나온 횟수입니다. 매주 당첨번호가 추가되면 이 페이지를 열 때 lotto.json 기록으로 다시 계산됩니다.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3.5 sm:p-4">
+            <div class="text-sm font-extrabold text-[#1e3a5f] mb-2.5">함께 자주 나온 2개 번호 TOP 10</div>
+            <div id="topPairList" class="space-y-1.5"></div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 sm:p-4">
+            <div class="text-sm font-extrabold text-slate-800 mb-2.5">함께 자주 나온 3개 번호 TOP 8</div>
+            <div id="topTripleList" class="space-y-1.5"></div>
+          </div>
+        </div>
+        <p class="mt-2 text-xs text-slate-500 leading-relaxed">※ 과거 당첨번호 통계 기반 재미용 참고이며, 당첨확률은 모든 조합이 동일합니다.</p>
+      </div>
+
       <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 leading-relaxed space-y-1.5">
         <div class="font-extrabold text-slate-900">번호 조합은 어떻게 만들어지나요?</div>
         <p>
           본 추첨기는 동행복권 공식 당첨번호 전체(<span class="js-range">1회~최신 회차</span>)로 계산한 <strong>① 번호별 역대 출현 횟수를 가중치로 쓴 무작위 추첨</strong>에
-          <strong>② 홀짝 균형(2:4 ~ 4:2)</strong>, <strong>③ 6개 번호 합계 구간(100~175)</strong> 조건을 맞춘 조합만 보여 드립니다.
-          인공지능 예측이 아닌 단순 통계 참고용 재미 기능이며, 당첨 확률을 높여 주지 않습니다.
+          <strong>② 함께 자주 나온 2개·3개 번호 세트 중 일부를 포함</strong>하고,
+          <strong>③ 홀짝 균형(2:4 ~ 4:2)</strong>, <strong>④ 6개 번호 합계 구간(100~175)</strong> 조건을 맞춘 조합만 보여 드립니다.
+          인공지능 예측이 아닌 단순 통계 참고용 재미 기능이며, 과거 당첨번호 통계 기반 재미용 추천이고 당첨확률은 모든 조합이 동일합니다.
         </p>
       </div>
 
@@ -378,6 +396,11 @@
     ];
     const RECENT_N = 50;
     const HISTORY_SHOW = 10;
+    const TOP_PAIR_SHOW = 10;
+    const TOP_TRIPLE_SHOW = 8;
+    const TOP_PAIR_POOL = 15;
+    const TOP_TRIPLE_POOL = 10;
+    const COMBO_KIND_BY_STEP = ['pair', 'triple', 'pair', 'triple', 'pair'];
 
 
     const POLICY_CONTENT = {
@@ -386,7 +409,7 @@
         html: `
           <p><strong>완전무료 로또번호 추첨기(로또 6/45)</strong>는 매주 재미로 로또 번호를 선택해 보려는 분들을 위해 제작된 무료 웹 서비스입니다.</p>
           <p>특히 40~60대 사용자분들도 눈이 편하고 빠르게 이용하실 수 있도록 큰 글씨, 높은 대비, 직관적인 5게임 용지 구조를 적용했습니다.</p>
-          <p><strong>데이터 출처 및 분석 방식:</strong> 동행복권 공식 발표 당첨번호(1회~최신 회차)를 기반으로 번호별 총 누적 출현 횟수와 홀짝·합계 분포를 참고용으로 제공합니다.</p>
+          <p><strong>데이터 출처 및 분석 방식:</strong> 동행복권 공식 발표 당첨번호(1회~최신 회차)를 기반으로 번호별 총 누적 출현 횟수, 함께 자주 나온 2개·3개 번호 세트, 홀짝·합계 분포를 참고용으로 제공합니다. 세트 횟수는 페이지를 열 때 당첨 기록에서 다시 계산되며, 당첨확률은 모든 조합이 동일합니다.</p>
         `
       },
       privacy: {
@@ -426,6 +449,8 @@
     const state = {
       history: [...DEFAULT_HISTORY],
       totalFreq: {},
+      pairCombos: [],
+      tripleCombos: [],
       dataLoaded: false,
       games: [null, null, null, null, null],
       currentStep: 0,
@@ -459,6 +484,8 @@
     const recentTopBalls = document.getElementById('recentTopBalls');
     const recentLowBalls = document.getElementById('recentLowBalls');
     const recentRangeText = document.getElementById('recentRangeText');
+    const topPairList = document.getElementById('topPairList');
+    const topTripleList = document.getElementById('topTripleList');
     const policyModal = document.getElementById('policyModal');
     const policyModalTitle = document.getElementById('policyModalTitle');
     const policyModalBody = document.getElementById('policyModalBody');
@@ -494,10 +521,59 @@
       return freq;
     }
 
+    function comboKey(numbers) {
+      return [...numbers].sort((a, b) => a - b).join(',');
+    }
+
+    function compareNumList(a, b) {
+      const len = Math.max(a.length, b.length);
+      for (let i = 0; i < len; i++) {
+        const d = (a[i] || 0) - (b[i] || 0);
+        if (d) return d;
+      }
+      return 0;
+    }
+
+    function kCombinations(arr, k) {
+      const out = [];
+      const rec = (start, path) => {
+        if (path.length === k) {
+          out.push(path.slice());
+          return;
+        }
+        for (let i = start; i < arr.length; i++) {
+          path.push(arr[i]);
+          rec(i + 1, path);
+          path.pop();
+        }
+      };
+      rec(0, []);
+      return out;
+    }
+
+    // 함께 나온 2개·3개 세트: 본번호 6개만 집계하고 보너스번호는 제외한다.
+    // 하드코딩·별도 파일 없이 history에서 페이지를 열 때마다 다시 계산한다.
+    function computeCombos(draws, k) {
+      const counts = new Map();
+      for (const d of draws) {
+        const unique = [...new Set(d.numbers)].filter(n => n >= 1 && n <= 45).sort((a, b) => a - b);
+        if (unique.length < k) continue;
+        for (const c of kCombinations(unique, k)) {
+          const key = c.join(',');
+          counts.set(key, (counts.get(key) || 0) + 1);
+        }
+      }
+      return [...counts.entries()]
+        .map(([key, count]) => ({ numbers: key.split(',').map(Number), count }))
+        .sort((a, b) => b.count - a.count || compareNumList(a.numbers, b.numbers));
+    }
+
     function setHistory(draws) {
       state.history = [...draws].sort((a, b) => b.round - a.round);
       state.totalFreq = computeFreq(state.history);
-      state.games = state.games.map(g => g ? analyzeNumbers(g.numbers) : null);
+      state.pairCombos = computeCombos(state.history, 2);
+      state.tripleCombos = computeCombos(state.history, 3);
+      state.games = state.games.map(g => g ? analyzeNumbers(g.numbers, g.includedCombo || null) : null);
     }
 
     function getLatestRound() {
@@ -530,41 +606,78 @@
       }, 3200);
     }
 
-    // 역대 출현 횟수 가중 무작위 추첨 + 홀짝(2~4개)·합계(100~175) 조건
-    function generateWeightedNumbers() {
-      for (let attempt = 0; attempt < 300; attempt++) {
-        const pool = Array.from({ length: 45 }, (_, i) => i + 1);
-        const picked = [];
-        while (picked.length < 6) {
-          const weights = pool.map(n => Math.max(10, getFreq(n)));
-          const totalW = weights.reduce((a, b) => a + b, 0);
-          let r = Math.random() * totalW;
-          let chosenIdx = 0;
-          for (let i = 0; i < pool.length; i++) {
-            r -= weights[i];
-            if (r <= 0) {
-              chosenIdx = i;
-              break;
-            }
+    function isValidTicket(nums) {
+      if (!Array.isArray(nums) || nums.length !== 6) return false;
+      const unique = new Set(nums);
+      return unique.size === 6 && nums.every(n => Number.isInteger(n) && n >= 1 && n <= 45);
+    }
+
+    function pickComboFromPool(pool, avoidKeys) {
+      if (!pool.length) return null;
+      const unused = pool.filter(c => !avoidKeys.has(comboKey(c.numbers)));
+      const src = unused.length ? unused : pool;
+      const totalW = src.reduce((s, c) => s + c.count, 0);
+      let r = Math.random() * totalW;
+      for (const c of src) {
+        r -= c.count;
+        if (r <= 0) return c;
+      }
+      return src[src.length - 1];
+    }
+
+    function fillWeighted(pickedStart) {
+      const picked = [...pickedStart];
+      const pool = Array.from({ length: 45 }, (_, i) => i + 1).filter(n => !picked.includes(n));
+      while (picked.length < 6 && pool.length) {
+        const weights = pool.map(n => Math.max(10, getFreq(n)));
+        const totalW = weights.reduce((a, b) => a + b, 0);
+        let r = Math.random() * totalW;
+        let chosenIdx = 0;
+        for (let i = 0; i < pool.length; i++) {
+          r -= weights[i];
+          if (r <= 0) {
+            chosenIdx = i;
+            break;
           }
-          picked.push(pool.splice(chosenIdx, 1)[0]);
         }
-        picked.sort((a, b) => a - b);
+        picked.push(pool.splice(chosenIdx, 1)[0]);
+      }
+      picked.sort((a, b) => a - b);
+      return picked;
+    }
+
+    // 상위 동반 세트 일부를 포함하고, 나머지는 출현 횟수 가중 무작위 + 홀짝(2~4개)·합계(100~175)
+    function generateWeightedNumbers(options = {}) {
+      const kind = options.kind || null;
+      const avoidKeys = options.avoidKeys || new Set();
+      const pairPool = (state.pairCombos || []).slice(0, TOP_PAIR_POOL);
+      const triplePool = (state.tripleCombos || []).slice(0, TOP_TRIPLE_POOL);
+      const canUseTriple = kind === 'triple' && triplePool.length;
+      const canUsePair = kind === 'pair' && pairPool.length;
+
+      for (let attempt = 0; attempt < 300; attempt++) {
+        let includedCombo = null;
+        if (canUseTriple) includedCombo = pickComboFromPool(triplePool, avoidKeys);
+        else if (canUsePair) includedCombo = pickComboFromPool(pairPool, avoidKeys);
+        const seed = includedCombo ? includedCombo.numbers : [];
+        const picked = fillWeighted(seed);
+        if (!isValidTicket(picked)) continue;
+        if (includedCombo && !includedCombo.numbers.every(n => picked.includes(n))) continue;
         const odd = picked.filter(n => n % 2 === 1).length;
         const sum = picked.reduce((a, b) => a + b, 0);
         if (odd >= 2 && odd <= 4 && sum >= 100 && sum <= 175) {
-          return picked;
+          return { numbers: picked, includedCombo };
         }
       }
-      // Fallback if 30 attempts didn't hit sweet spot
+      // 조건에 맞는 조합을 못 찾으면 세트 없이 기존 방식의 무작위 6개로 대체
       const fallback = Array.from({ length: 45 }, (_, i) => i + 1)
         .sort(() => Math.random() - 0.5)
         .slice(0, 6)
         .sort((a, b) => a - b);
-      return fallback;
+      return { numbers: fallback, includedCombo: null };
     }
 
-    function analyzeNumbers(nums) {
+    function analyzeNumbers(nums, includedCombo = null) {
       const oddCount = nums.filter(n => n % 2 === 1).length;
       const evenCount = 6 - oddCount;
       const sum = nums.reduce((acc, v) => acc + v, 0);
@@ -578,7 +691,7 @@
           bestMatchRound = draw.round;
         }
       }
-      return { numbers: nums, oddCount, evenCount, sum, bestMatchCount, bestMatchRound };
+      return { numbers: nums, oddCount, evenCount, sum, bestMatchCount, bestMatchRound, includedCombo };
     }
 
     // Canvas Drum Animation
@@ -714,6 +827,31 @@
             <span class="mt-1 text-[11px] font-bold text-slate-700">${state.dataLoaded ? e.count + '회' : '-'}</span>
           </div>
         `).join('');
+
+      const renderComboRow = (combo, rank) => {
+        const balls = combo.numbers
+          .map(n => createBallHTML(n, 'w-8 h-8 text-sm'))
+          .join('<span class="text-slate-300 font-bold px-0.5">·</span>');
+        return `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-5 shrink-0 text-xs font-extrabold text-slate-500 text-right tabular-nums">${rank}</span>
+              <div class="flex items-center flex-wrap">${balls}</div>
+            </div>
+            <span class="shrink-0 text-xs sm:text-sm font-extrabold text-slate-700 tabular-nums">${state.dataLoaded ? combo.count + '회' : '-'}</span>
+          </div>`;
+      };
+      const loadingHtml = '<p class="text-xs text-slate-400">데이터를 불러오면 표시됩니다.</p>';
+      if (topPairList) {
+        topPairList.innerHTML = state.dataLoaded
+          ? (state.pairCombos || []).slice(0, TOP_PAIR_SHOW).map((c, i) => renderComboRow(c, i + 1)).join('')
+          : loadingHtml;
+      }
+      if (topTripleList) {
+        topTripleList.innerHTML = state.dataLoaded
+          ? (state.tripleCombos || []).slice(0, TOP_TRIPLE_SHOW).map((c, i) => renderComboRow(c, i + 1)).join('')
+          : loadingHtml;
+      }
     }
 
     function renderAll() {
@@ -783,6 +921,9 @@
           : (game.bestMatchCount >= 3
             ? `역대 최대 ${game.bestMatchCount}개 일치 (제${game.bestMatchRound}회)`
             : `역대 당첨번호와 3개 이상 겹친 적 없음`);
+        const comboNote = game.includedCombo
+          ? `함께 나온 세트 ${game.includedCombo.numbers.join('·')} 포함 (${game.includedCombo.count}회)`
+          : '';
 
         return `
           <div class="px-3.5 sm:px-4 py-3.5 bg-white">
@@ -795,10 +936,11 @@
                 ${ballsHtml}
               </div>
             </div>
-            <div class="mt-2.5 pl-10 text-xs sm:text-sm text-slate-500 flex flex-wrap gap-x-3 gap-y-0.5">
+            <div class="mt-2.5 pl-0 sm:pl-10 text-xs sm:text-sm text-slate-500 flex flex-wrap gap-x-3 gap-y-0.5">
               <span>통계 균형</span>
               <span>홀 ${game.oddCount} · 짝 ${game.evenCount}</span>
               <span>합계 ${game.sum}</span>
+              ${comboNote ? `<span class="text-slate-600 font-medium">${comboNote}</span>` : ''}
               <span class="text-[#1e3a5f] font-medium">${matchNote}</span>
             </div>
           </div>
@@ -828,8 +970,15 @@
     }
 
     function runDrawForStep(stepIdx) {
-      const nums = generateWeightedNumbers();
-      const analyzed = analyzeNumbers(nums);
+      const avoidKeys = new Set(
+        state.games
+          .filter(g => g && g.includedCombo)
+          .map(g => comboKey(g.includedCombo.numbers))
+      );
+      const kind = COMBO_KIND_BY_STEP[stepIdx] || 'pair';
+      const result = generateWeightedNumbers({ kind, avoidKeys });
+      const nums = result.numbers;
+      const analyzed = analyzeNumbers(nums, result.includedCombo);
       const label = ROW_LABELS[stepIdx];
 
       if (state.instantMode) {
