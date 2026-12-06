@@ -247,7 +247,7 @@
     } else if (timeKnown) notes.push('성별을 고르지 않아 대운(순행·역행)을 만들지 않았습니다.');
 
     var lun = solarToLunar(y, m, d);
-    return { solar: { y: y, m: m, d: d }, lunar: lun, lunarInput: lunarInput, timeKnown: timeKnown, hour: hh, minute: mi, place: place,
+    return { gender: o.gender || "", solar: { y: y, m: m, d: d }, lunar: lun, lunarInput: lunarInput, timeKnown: timeKnown, hour: hh, minute: mi, place: place,
       pillars: pillars, detail: detail, count: count, strength: strength, supportRatio: ratio, gods: gods, daewoon: daewoon,
       zodiac: ZODIAC[yearP.branch], dayStemName: STEM[ds] + '(' + STEM_H[ds] + ')', dayElement: EL[STEM_EL[ds]], dayYang: ds % 2 === 0,
       jie: { prev: JIE[mIdx] , prevTime: prevJie, next: JIE[(mIdx + 1) % 12], nextTime: nextJie }, warnings: warnings, notes: notes };
@@ -260,7 +260,27 @@
     return { rel: ['같은 오행','내가 생해 주는 관계','내가 이끄는 관계','상대가 이끄는 관계','상대가 생해 주는 관계'][r], code: r, combo: combo };
   }
 
-  root.SajuEngine = { compute: compute, lunarToSolar: lunarToSolar, solarToLunar: solarToLunar, dayRelation: dayRelation, tenGod: tenGod,
+
+  // 도화살: 년지·일지의 삼합 그룹 기준 목욕지(자·오·묘·유)가 원국 다른 기둥 지지에 있는지
+  var DOHWA = { 2: 3, 6: 3, 10: 3, 8: 9, 0: 9, 4: 9, 5: 6, 9: 6, 1: 6, 11: 0, 3: 0, 7: 0 };
+  function dohwa(r) {
+    var P = r.pillars, names = { year: '년', month: '월', day: '일', hour: '시' }, out = [];
+    [['year', '년지'], ['day', '일지']].forEach(function (b) {
+      var base = P[b[0]]; if (!base) return;
+      var target = DOHWA[base.branch], at = [];
+      Object.keys(names).forEach(function (k) { if (k !== b[0] && P[k] && P[k].branch === target) at.push(names[k] + '지'); });
+      out.push({ base: b[1], baseKo: BR[base.branch], target: BR[target], targetHanja: BR_H[target], at: at });
+    });
+    return out;
+  }
+  var SIX_HARMONY = { 0: 1, 1: 0, 2: 11, 11: 2, 3: 10, 10: 3, 4: 9, 9: 4, 5: 8, 8: 5, 6: 7, 7: 6 };
+  function branchRelation(a, b) {
+    if (SIX_HARMONY[a] === b) return 'harmony';
+    if (mod(a - b, 12) === 6) return 'clash';
+    return 'none';
+  }
+
+  root.SajuEngine = { dohwa: dohwa, branchRelation: branchRelation, brMainStem: brMainStem, HIDDEN: HIDDEN, compute: compute, lunarToSolar: lunarToSolar, solarToLunar: solarToLunar, dayRelation: dayRelation, tenGod: tenGod,
     PLACES: PLACES, STEM: STEM, STEM_H: STEM_H, BR: BR, BR_H: BR_H, EL: EL, STEM_EL: STEM_EL, BR_EL: BR_EL, jdn: jdn, sexa: sexa };
   if (typeof module !== 'undefined') module.exports = root.SajuEngine;
 })(typeof window !== 'undefined' ? window : globalThis);
