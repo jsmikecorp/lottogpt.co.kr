@@ -113,6 +113,7 @@
     var ds = r.pillars.day.stem, dEl = E.STEM_EL[dj.pillars.day.stem];
     var dGod = E.tenGod(ds, dj.pillars.day.stem), dGodB = E.tenGod(ds, E.brMainStem(dj.pillars.day.branch));
     var key = [form.querySelector('[name=acal]').value, r.solar.y, r.solar.m, r.solar.d, r.timeKnown ? r.hour + ':' + r.minute : 'x'].join('-');
+    more = false;
     state = { r: r, yong: yong, hee: hee, dEl: dEl, draw: dr, seq: 0, key: key };
     var h = C.warningsHtml(r) + C.metaLine(r);
     h += '<h2 style="margin-top:6px">내 명식표</h2>' + C.pillarGrid(r);
