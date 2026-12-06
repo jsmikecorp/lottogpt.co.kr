@@ -91,3 +91,19 @@ table.score{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
 table.score th,table.score td{border:1px solid var(--line);padding:5px 6px;text-align:center}
 .legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
 .legend span{padding:2px 8px;border-radius:999px}
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap');
+.luck-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 18px}
+.luck-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin:0}
+.luck-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.luck-title{font-family:'Noto Serif KR','Batang','Times New Roman',serif;font-size:20px;font-weight:700;line-height:1.25;margin:0;letter-spacing:-.02em}
+.luck-grade{flex:none;font-size:13px;font-weight:800;font-family:'Noto Serif KR','Batang',serif}
+.luck-grade.grade-dae,.luck-grade.grade-pyeong{color:#b42318}
+.luck-grade.grade-gil{color:#9a3412}
+.theme-dark .luck-grade.grade-dae,.theme-dark .luck-grade.grade-pyeong{color:#fca5a5}
+.theme-dark .luck-grade.grade-gil{color:#fdba74}
+.luck-evid{margin:4px 0 8px;font-size:12px;color:var(--muted);line-height:1.45}
+.luck-sum{margin:0 0 6px;font-size:15px;font-weight:800;line-height:1.45}
+.luck-body{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
+details.easy-more{margin:12px 0;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--panel)}
+details.easy-more>summary{cursor:pointer;font-weight:800;font-size:15px}
+@media (max-width:640px){.luck-grid{grid-template-columns:1fr}.luck-title{font-size:18px}}

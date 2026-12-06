@@ -16,9 +16,9 @@
 <meta property="og:description" content="생년월일로 사주 명식표를 만들고 부족한 오행(용신)을 찾아 하도 수리 끝수로 번호 5게임을 재미 삼아 뽑아 봅니다. 당첨확률은 모든 조합이 동일합니다.">
 <meta property="og:url" content="https://lottogpt.co.kr/saju/">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="/saju/saju.css?v=20261206c">
+<link rel="stylesheet" href="/saju/saju.css?v=20261206d">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "완전무료 로또번호 추첨기", "item": "https://lottogpt.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "사주 오행 번호", "item": "https://lottogpt.co.kr/saju/"}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "사주 오행 로또번호 (재미용)", "url": "https://lottogpt.co.kr/saju/", "applicationCategory": "LifestyleApplication", "operatingSystem": "All", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}]</script>
-<script src="/saju/astronomy.min.js?v=20261206c" defer></script><script src="/saju/saju-engine.js?v=20261206c" defer></script><script src="/saju/saju-common.js?v=20261206c" defer></script><script src="/saju/lotto-ui.js?v=20261206c" defer></script>
+<script src="/saju/astronomy.min.js?v=20261206d" defer></script><script src="/saju/saju-engine.js?v=20261206d" defer></script><script src="/saju/saju-common.js?v=20261206d" defer></script><script src="/saju/saju-cards.js?v=20261206d" defer></script><script src="/saju/lotto-ui.js?v=20261206d" defer></script>
 </head>
 <body class="">
 <header class="site-head"><div class="wrap"><a class="brand" href="/saju/">사주 오행 번호<small>· 완전무료 로또번호 추첨기</small></a><nav class="site-nav" aria-label="사주 메뉴"><a href="/saju/" aria-current="page">사주 오행 번호</a><a href="/saju/guide/">오행 수리</a><a href="/saju/theory/">재물운 해설</a><a href="/">로또 추첨기</a></nav></div></header>
@@ -35,6 +35,7 @@
 <div><label for="a-d">일</label><select id="a-d" name="ad"><option value="">일</option><option value="1">1일</option><option value="2">2일</option><option value="3">3일</option><option value="4">4일</option><option value="5">5일</option><option value="6">6일</option><option value="7">7일</option><option value="8">8일</option><option value="9">9일</option><option value="10">10일</option><option value="11">11일</option><option value="12">12일</option><option value="13">13일</option><option value="14">14일</option><option value="15">15일</option><option value="16">16일</option><option value="17">17일</option><option value="18">18일</option><option value="19">19일</option><option value="20">20일</option><option value="21">21일</option><option value="22">22일</option><option value="23">23일</option><option value="24">24일</option><option value="25">25일</option><option value="26">26일</option><option value="27">27일</option><option value="28">28일</option><option value="29">29일</option><option value="30">30일</option><option value="31">31일</option></select></div></div>
 <div class="grid2"><div><label for="a-h">태어난 시각</label><select id="a-h" name="ahour" data-hour><option value="">모름</option><option value="0">0시</option><option value="1">1시</option><option value="2">2시</option><option value="3">3시</option><option value="4">4시</option><option value="5">5시</option><option value="6">6시</option><option value="7">7시</option><option value="8">8시</option><option value="9">9시</option><option value="10">10시</option><option value="11">11시</option><option value="12">12시</option><option value="13">13시</option><option value="14">14시</option><option value="15">15시</option><option value="16">16시</option><option value="17">17시</option><option value="18">18시</option><option value="19">19시</option><option value="20">20시</option><option value="21">21시</option><option value="22">22시</option><option value="23">23시</option></select></div>
 <div data-min="ahour" hidden><label for="a-mi">분(선택)</label><input id="a-mi" name="aminute" type="text" inputmode="numeric" maxlength="2" placeholder="30" autocomplete="off"></div></div>
+<label for="a-g">성별 (대운·자녀운 참고용)</label><select id="a-g" name="gender"><option value="">선택 안 함</option><option value="M">남</option><option value="F">여</option></select>
 <details class="opts"><summary>출생지·계산 규칙 바꾸기 (자시·진태양시·서머타임)</summary>
 <label for="f-p">출생지</label><select id="f-p" name="place"></select>
 <div class="grid2 custom-wrap" hidden><div><label for="f-lon">경도 (동경 +, 서경 −)</label><input id="f-lon" name="lon" type="number" step="0.001" placeholder="126.978"></div>
@@ -43,7 +44,7 @@
 <div class="inline"><label><input type="checkbox" name="trueSolar">진태양시로 일·시주 보정</label></div>
 <div class="inline"><label><input type="checkbox" name="krDst" checked>한국 서머타임 기간이면 시계에서 1시간 빼기</label></div>
 <p class="small">년·월주는 항상 실제 출생 순간과 절기 시각을 비교합니다.</p></details>
-<div class="actions"><button class="btn" type="submit">명식표와 번호 보기</button><button class="btn ghost" type="button" id="sajuSample">예시로 보기 (1990.5.15 14:30)</button></div>
+<div class="actions"><button class="btn" type="submit">쉽게 풀어 보기</button><button class="btn ghost" type="button" id="sajuSample">예시로 보기 (1990.5.15 14:30)</button></div>
 <p class="small">입력한 생년월일은 이 브라우저 안에서만 계산되며, 서버로 보내거나 저장하지 않습니다.</p>
 </form>
 <section id="sajuResult" class="card" hidden aria-live="polite"></section>

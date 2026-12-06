@@ -115,8 +115,16 @@
     var key = [form.querySelector('[name=acal]').value, r.solar.y, r.solar.m, r.solar.d, r.timeKnown ? r.hour + ':' + r.minute : 'x'].join('-');
     more = false;
     state = { r: r, yong: yong, hee: hee, dEl: dEl, draw: dr, seq: 0, key: key };
+    var cards = window.SajuCards.html(r, 'lotto');
     var h = C.warningsHtml(r) + C.metaLine(r);
-    h += '<h2 style="margin-top:6px">내 명식표</h2>' + C.pillarGrid(r);
+    h += '<p class="lead" style="margin-top:8px">쉬운 말로 먼저 풀어 보았어요. 명식표와 전문 용어는 아래 ‘자세히 보기’에 모아 두었습니다.</p>';
+    h += cards.html;
+    h += '<h2>오행 수리 번호 5게임</h2><div class="fun-note"><strong>다가오는 추첨: 제' + dr.round + '회 · ' + dr.date.y + '.' + dr.date.m + '.' + dr.date.d + '(토)</strong><br>추첨일 일진: ' + dj.pillars.day.ko + '(' + dj.pillars.day.hanja + ') · 내 일간 기준 ' + dGod + '·' + dGodB + '(' + groupOf(dGod) + ')<br><span class="small">' + DRAW_GOD[groupOf(dGod)] + '</span></div>';
+    h += '<div class="legend">' + EL.map(function (n, i) { return '<span class="' + C.EL_CLASS[i] + '">' + n + ' ' + EL_DIGIT_TEXT[i] + '</span>'; }).join('') + '</div>';
+    h += '<div id="lottoGames"></div><div class="actions"><button type="button" class="btn ghost" id="reroll">같은 규칙으로 다른 조합 뽑기</button></div>';
+    h += '<p class="disclaimer"><strong>오행으로 재미 삼아 고른 번호이며, 당첨확률은 모든 조합이 동일합니다.</strong> 오행·일진은 번호의 당첨과 아무 관련이 없습니다. 실제 구매와 당첨 확인은 동행복권 공식 홈페이지(dhlottery.co.kr)에서 하세요. 사주 풀이는 재미·참고용이며 예언이나 금융·법률 조언이 아닙니다.</p>';
+    h += '<details class="easy-more"><summary>자세히 보기 · 명식표와 용신</summary>';
+    h += '<h3>내 명식표</h3>' + C.pillarGrid(r);
     h += '<p class="small">천간(위)·지지(아래)의 한자·한글과 오행 색, 일간 기준 십성입니다. 절기 기준: ' + r.jie.prev + ' ' + C.kst(r.jie.prevTime) + ' ~ ' + r.jie.next + ' ' + C.kst(r.jie.nextTime) + ' (한국시간)</p>' + C.notesHtml(r);
     h += '<h3>오행 점수와 용신</h3><table class="score"><thead><tr><th>오행</th><th>점수</th><th>번호 끝수</th></tr></thead><tbody>' +
       sc.map(function (v, i) { return '<tr><td><span class="chip ' + C.EL_CLASS[i] + '">' + EL[i] + ' ' + C.EL_HANJA[i] + '</span>' + (i === yong ? ' 용신' : i === hee ? ' 희신' : '') + '</td><td>' + v + '</td><td>' + EL_DIGIT_TEXT[i] + '</td></tr>'; }).join('') + '</tbody></table>';
@@ -124,10 +132,7 @@
     h += '<p>' + YONG_TEXT[yong] + ' 희신은 ' + EL[hee] + '(' + C.EL_HANJA[hee] + ')입니다.</p>';
     h += '<h3>재물을 대하는 성향 읽기</h3><ul class="plain">' + wealthText(r).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
     h += '<p class="small">일간의 힘은 ' + r.strength + '(돕는 기운 ' + Math.round(r.supportRatio * 100) + '%, 실전 가점 방식)로 계산했습니다. 소비·저축 습관을 돌아보는 참고용이며 금융 조언이 아닙니다.</p>';
-    h += '<h2>오행 수리 번호 5게임</h2><div class="fun-note"><strong>다가오는 추첨: 제' + dr.round + '회 · ' + dr.date.y + '.' + dr.date.m + '.' + dr.date.d + '(토)</strong><br>추첨일 일진: ' + dj.pillars.day.ko + '(' + dj.pillars.day.hanja + ') · 내 일간 기준 ' + dGod + '·' + dGodB + '(' + groupOf(dGod) + ')<br><span class="small">' + DRAW_GOD[groupOf(dGod)] + '</span></div>';
-    h += '<div class="legend">' + EL.map(function (n, i) { return '<span class="' + C.EL_CLASS[i] + '">' + n + ' ' + EL_DIGIT_TEXT[i] + '</span>'; }).join('') + '</div>';
-    h += '<div id="lottoGames"></div><div class="actions"><button type="button" class="btn ghost" id="reroll">같은 규칙으로 다른 조합 뽑기</button></div>';
-    h += '<p class="disclaimer"><strong>오행으로 재미 삼아 고른 번호이며, 당첨확률은 모든 조합이 동일합니다.</strong> 오행·일진은 번호의 당첨과 아무 관련이 없습니다. 실제 구매와 당첨 확인은 동행복권 공식 홈페이지(dhlottery.co.kr)에서 하세요. 사주 풀이는 재미·참고용이며 예언이나 금융·법률 조언이 아닙니다.</p>';
+    h += '</details>';
     C.show(box, h);
     renderGames();
     C.$('reroll').addEventListener('click', function () { state.seq++; renderGames(); });
@@ -141,7 +146,7 @@
       if (o.error) { C.error(box, o.error); return; }
       render(C.safeCompute(o), box, form);
     });
-    C.$('sajuSample').addEventListener('click', function () { C.setSample(form, 'a', 1990, 5, 15, 14, 30); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); });
+    C.$('sajuSample').addEventListener('click', function () { C.setSample(form, 'a', 1990, 5, 15, 14, 30); if (form.gender) form.gender.value = 'M'; form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); });
   });
   window.SajuLotto = { pool: pool, elOf: elOf };
 })();
