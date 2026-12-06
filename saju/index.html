@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6148439325789983" crossorigin="anonymous"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사주 원국 계산기 | 절기·서머타임 반영 무료 만세력</title>
+<meta name="description" content="생년월일과 태어난 시각으로 사주 원국(년·월·일·시주), 오행 분포, 십성, 대운을 무료로 계산합니다. 입춘·절기·한국 서머타임을 반영하고 입력값은 저장하지 않습니다.">
+<link rel="canonical" href="https://lottogpt.co.kr/saju/">
+<meta name="theme-color" content="#1e3a5f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="완전무료 로또번호 추첨기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="사주 원국 계산기 | 절기·서머타임 반영 무료 만세력">
+<meta property="og:description" content="생년월일과 태어난 시각으로 사주 원국(년·월·일·시주), 오행 분포, 십성, 대운을 무료로 계산합니다. 입춘·절기·한국 서머타임을 반영하고 입력값은 저장하지 않습니다.">
+<meta property="og:url" content="https://lottogpt.co.kr/saju/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/saju/saju.css?v=20261206">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "완전무료 로또번호 추첨기", "item": "https://lottogpt.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "사주 원국", "item": "https://lottogpt.co.kr/saju/"}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "사주 원국 계산기", "url": "https://lottogpt.co.kr/saju/", "applicationCategory": "LifestyleApplication", "operatingSystem": "All", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}]</script>
+<script src="/saju/astronomy.min.js?v=20261206" defer></script><script src="/saju/saju-engine.js?v=20261206" defer></script><script src="/saju/saju-ui.js?v=20261206" defer></script>
+</head>
+<body class="">
+<header class="site-head"><div class="wrap"><a class="brand" href="/saju/">사주 원국<small>· 로또번호 추첨기</small></a><nav class="site-nav" aria-label="사주 메뉴"><a href="/saju/" aria-current="page">사주 원국</a><a href="/saju/guide/">계산 기준</a><a href="/saju/theory/">해석 원칙</a><a href="/">로또번호 추첨</a><a href="/#stats-section">당첨 통계</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="/">완전무료 로또번호 추첨기</a> › 사주 원국</p>
+<h1>사주 원국 계산기 — 절기·표준시까지 맞춘 만세력</h1>
+<p class="lead">생년월일과 태어난 시각을 넣으면 네 기둥(년·월·일·시주), 오행 분포, 십성, 대운을 계산하고 쉬운 말로 풀어 드립니다. 무료이며 회원가입이 없습니다.</p>
+<form id="sajuForm" class="card" novalidate autocomplete="off">
+<h2 style="margin-top:0">출생 정보 입력</h2>
+<div class="grid2">
+<div><label for="f-cal">달력</label><select id="f-cal" name="calendar"><option value="solar">양력</option><option value="lunar">음력</option></select></div>
+<div class="leap-wrap" hidden><label>&nbsp;</label><label class="inline"><input type="checkbox" name="leap">윤달</label></div>
+</div>
+<div class="grid3">
+<div><label for="f-y">년</label><input id="f-y" name="y" type="number" inputmode="numeric" min="1900" max="2100" placeholder="1990" required></div>
+<div><label for="f-m">월</label><input id="f-m" name="m" type="number" inputmode="numeric" min="1" max="12" placeholder="5" required></div>
+<div><label for="f-d">일</label><input id="f-d" name="d" type="number" inputmode="numeric" min="1" max="31" placeholder="15" required></div>
+</div>
+<label>태어난 시각</label>
+<div class="inline"><label><input type="radio" name="timeMode" value="known" checked>알아요</label><label><input type="radio" name="timeMode" value="unknown">몰라요</label></div>
+<div class="grid2 time-wrap">
+<div><label for="f-h">시 (0–23)</label><input id="f-h" name="hour" type="number" inputmode="numeric" min="0" max="23" placeholder="14"></div>
+<div><label for="f-mi">분</label><input id="f-mi" name="minute" type="number" inputmode="numeric" min="0" max="59" placeholder="30"></div>
+</div>
+<div class="grid2">
+<div><label for="f-g">성별 (대운 방향)</label><select id="f-g" name="gender"><option value="">선택 안 함</option><option value="M">남</option><option value="F">여</option></select></div>
+<div><label for="f-p">출생지</label><select id="f-p" name="place"></select></div>
+</div>
+<div class="grid2 custom-wrap" hidden>
+<div><label for="f-lon">경도 (동경 +, 서경 −)</label><input id="f-lon" name="lon" type="number" step="0.001" placeholder="126.978"></div>
+<div><label for="f-tz">표준시 (UTC 기준 시간)</label><input id="f-tz" name="tz" type="number" step="0.5" placeholder="9"></div>
+</div>
+<details class="opts"><summary>계산 규칙 바꾸기 (자시·진태양시·서머타임)</summary>
+<label for="f-z">23시 출생의 일주</label><select id="f-z" name="zasi"><option value="same">야자시: 23시대는 당일 일주</option><option value="next">23시부터 다음날 일주</option></select>
+<div class="inline"><label><input type="checkbox" name="trueSolar">진태양시로 일·시주 보정 (경도 + 균시차)</label></div>
+<div class="inline"><label><input type="checkbox" name="krDst" checked>한국 서머타임 기간이면 시계에서 1시간 빼기</label></div>
+<p class="small">년·월주는 항상 실제 출생 순간과 절기 시각을 비교합니다. 진태양시는 일·시주에만 적용합니다.</p>
+</details>
+<div class="actions"><button class="btn" type="submit">원국 계산하기</button><button class="btn ghost" type="button" id="sajuSample">예시로 보기 (1990.5.15 14:30 서울)</button></div>
+<p class="small">입력한 생년월일은 이 브라우저 안에서만 계산되며, 서버로 보내거나 저장하지 않습니다.</p>
+</form>
+<section id="sajuResult" class="card" hidden aria-live="polite"></section>
+
+<section class="card prose">
+<h2 style="margin-top:0">이 계산기가 다른 점</h2>
+<p>사주가 사이트마다 다르게 나오는 이유는 해석보다 <strong>시각</strong> 때문인 경우가 많습니다. 년주는 양력 1월 1일이나 설날이 아니라 <strong>입춘</strong>에 바뀌고, 월주는 매달 1일이 아니라 <strong>절기</strong>에 바뀝니다. 이 계산기는 태양의 위치를 천문 계산으로 구해 절입 시각을 분 단위로 잡고, 출생 순간과 비교합니다.</p>
+<p>한국은 1908년 이후 표준시가 네 번 바뀌었고, 1948~1960년과 1987~1988년 여름에는 서머타임을 썼습니다. 그 시기에 태어났다면 출생증명서의 시계 시각과 실제 태양 기준 시각이 30분~1시간 넘게 차이 날 수 있습니다. 계산기는 당시 표준시와 서머타임을 자동으로 반영하고, 기둥이 바뀔 수 있는 경계에서는 결과보다 경고를 먼저 보여 드립니다. 자세한 규칙은 <a href="/saju/guide/">계산 기준</a>에 정리했습니다.</p>
+<p>로또번호 추첨기와 같은 원칙으로 만들었습니다. 계산 근거를 숨기지 않고, 결과를 과장하지 않습니다. 사주로 로또 번호를 고르거나 당첨을 점치는 기능은 넣지 않았습니다. 추첨은 매 회 독립적인 무작위이기 때문입니다.</p>
+</section>
+<section class="card prose">
+<h2 style="margin-top:0">결과를 읽는 순서</h2>
+<p><strong>1. 경고부터.</strong> 절입 시각이나 시진 경계, 서머타임 시작·종료일 근처라면 기둥 하나가 바뀔 수 있습니다. 경고가 있으면 출생 기록을 먼저 확인하세요.</p>
+<p><strong>2. 일간.</strong> 일주의 위 글자(일간)가 사주에서 ‘나’를 뜻합니다. 갑목·병화처럼 열 가지가 있고, 나머지 글자는 모두 일간과의 관계(십성)로 읽습니다.</p>
+<p><strong>3. 오행 분포.</strong> 여덟 글자에 목·화·토·금·수가 몇 개씩 있는지 봅니다. 많은 것은 자주 쓰는 힘, 없는 것은 밖에서 빌려 쓰는 힘으로 이해하면 쉽습니다.</p>
+<p><strong>4. 강약과 십성.</strong> 일간을 돕는 기운이 많은지 적은지, 그리고 비겁·식상·재성·관성·인성 중 어디가 두드러지는지 봅니다. 해석의 원칙은 <a href="/saju/theory/">해석 원칙</a>에서 설명합니다.</p>
+<p><strong>5. 대운.</strong> 10년 단위로 바뀌는 흐름입니다. 성별과 시각이 있어야 계산할 수 있습니다.</p>
+</section>
+<section class="card prose">
+<h2 style="margin-top:0">자주 묻는 질문</h2>
+<dl class="faq">
+<dt>음력 생일만 알아도 되나요?</dt><dd>네. 달력에서 음력을 고르고 윤달이면 체크하세요. 음력은 한국천문연구원 방식처럼 합삭이 든 한국 날짜를 초하루로 계산하며, 1900~2049년 음력표와 대조해 확인했습니다.</dd>
+<dt>태어난 시각을 모르면요?</dt><dd>‘몰라요’를 고르면 년·월·일주까지만 계산하고, 시주와 대운은 비워 둡니다. 시각을 추측해 넣는 것보다 정확합니다.</dd>
+<dt>23시에 태어났는데 일주가 사이트마다 달라요.</dt><dd>23시를 당일로 볼지 다음날로 볼지는 학파가 갈립니다. ‘계산 규칙 바꾸기’에서 두 방식을 모두 고를 수 있습니다.</dd>
+<dt>입력한 정보는 어디에 저장되나요?</dt><dd>어디에도 저장되지 않습니다. 계산은 이 페이지의 스크립트가 브라우저 안에서 끝내며, 서버로 전송하지 않습니다. 페이지를 닫으면 사라집니다.</dd>
+<dt>결과가 좋지 않게 나오면요?</dt><dd>사주는 과학적으로 검증된 진단이나 예언이 아닙니다. 성향을 돌아보는 하나의 언어로만 참고하세요. 부적이나 개운 상품을 권하지 않습니다.</dd>
+</dl>
+</section>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+<nav aria-label="정책 및 문의"><a href="/saju/privacy/">개인정보처리방침</a><a href="/saju/terms/">이용약관·면책</a><a href="mailto:jsmikecorp@gmail.com">문의하기</a><a href="/">완전무료 로또번호 추첨기 홈</a></nav>
+<p>운영 JSMIKE · 문의 <a href="mailto:jsmikecorp@gmail.com">jsmikecorp@gmail.com</a><br>사주 풀이는 재미·참고용이며 예언이나 전문 상담을 대신하지 않습니다. 생년월일은 이 브라우저 안에서만 계산하고 저장·전송하지 않습니다.</p>
+</div></footer>
+</body>
+</html>
