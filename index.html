@@ -104,7 +104,8 @@
         <a href="#dongban-section" class="text-blue-100 hover:text-amber-300 transition">동반출현번호</a>
         <a href="#consec-section" class="text-blue-100 hover:text-amber-300 transition">연속번호출현</a>
         <a href="#history-section" class="text-blue-100 hover:text-amber-300 transition">최근 당첨번호</a>
-        <a href="#guide-section" class="text-blue-100 hover:text-amber-300 transition">로또 가이드</a>
+        <a href="#guide-section" class="text-blue-100 hover:text-amber-300 transition">확률 안내</a>
+        <a href="/guide/" class="text-white hover:text-amber-300 transition">로또 가이드</a>
         <a href="/saju/" class="text-amber-300 hover:text-white transition">사주 오행 번호</a>
       </nav>
     </div>
@@ -278,11 +279,11 @@
           <div id="recentLowBalls" class="flex items-start gap-2 flex-wrap"></div>
         </div>
       </div>
-      <p class="mt-2 text-xs text-slate-500">※ 최근 50회 칸의 숫자는 최근 50회 동안 나온 횟수입니다. 매 회차 추첨은 독립적이라 과거 횟수가 다음 결과를 예측하지는 않습니다.</p>
+      <p class="mt-2 text-xs text-slate-500">※ 최근 50회 칸의 숫자는 최근 50회 동안 나온 횟수입니다. 매 회차 추첨은 독립적이라 과거 횟수가 다음 결과를 예측하지는 않습니다. <a href="/guide/frequency-myths/" class="underline font-bold text-[#1e3a5f]">출현 통계 읽는 법</a></p>
 
       <div id="dongban-section" class="mt-4 scroll-mt-28">
         <h3 class="text-base sm:text-lg font-extrabold text-slate-900">동반출현번호</h3>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-3 leading-relaxed">같은 회차 본번호 6개(보너스 제외) 안에서 함께 나온 횟수입니다. 매주 당첨번호가 추가되면 이 페이지를 열 때 lotto.json 기록으로 다시 계산됩니다.</p>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-3 leading-relaxed">같은 회차 본번호 6개(보너스 제외) 안에서 함께 나온 횟수입니다. 매주 당첨번호가 추가되면 이 페이지를 열 때 lotto.json 기록으로 다시 계산됩니다. <a href="/guide/pairs/" class="underline font-bold text-[#1e3a5f]">동반출현번호 읽는 법</a></p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3.5 sm:p-4">
             <div class="text-sm font-extrabold text-[#1e3a5f] mb-2.5">동반출현번호 2개 TOP 10</div>
@@ -298,7 +299,7 @@
 
       <div id="consec-section" class="mt-4 scroll-mt-28">
         <h3 class="text-base sm:text-lg font-extrabold text-slate-900">연속번호출현</h3>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-3 leading-relaxed">같은 회차 본번호 6개(보너스 제외) 안에 연속된 두 번호(예: 12·13)가 포함된 비율입니다. 매주 당첨번호가 추가되면 이 페이지를 열 때 lotto.json 기록으로 다시 계산됩니다.</p>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-3 leading-relaxed">같은 회차 본번호 6개(보너스 제외) 안에 연속된 두 번호(예: 12·13)가 포함된 비율입니다. 매주 당첨번호가 추가되면 이 페이지를 열 때 lotto.json 기록으로 다시 계산됩니다. <a href="/guide/consecutive/" class="underline font-bold text-[#1e3a5f]">연속번호 확률 알아보기</a></p>
         <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 sm:p-4 mb-3.5">
           <div class="text-sm font-extrabold text-emerald-900 mb-1">연속번호가 포함된 회차</div>
           <div id="consecRateText" class="text-lg sm:text-xl font-extrabold text-slate-900">-</div>
@@ -318,7 +319,7 @@
           <strong>② 동반출현번호(2개·3개) 중 일부를 포함</strong>하고,
           <strong>③ 과거 연속번호 포함 비율에 맞춰 일부 게임에 연속번호를 포함</strong>하며,
           <strong>④ 홀짝 균형(2:4 ~ 4:2)</strong>, <strong>⑤ 6개 번호 합계 구간(100~175)</strong> 조건을 맞춘 조합만 보여 드립니다.
-          인공지능 예측이 아닌 단순 통계 참고용 재미 기능이며, 과거 당첨번호 통계 기반 재미용 추천이고 당첨확률은 모든 조합이 동일합니다.
+          인공지능 예측이 아닌 단순 통계 참고용 재미 기능이며, 과거 당첨번호 통계 기반 재미용 추천이고 당첨확률은 모든 조합이 동일합니다. <a href="/guide/how-it-works/" class="underline font-bold text-[#1e3a5f]">번호 생성 방식 자세히 보기</a> · <a href="/guide/odd-even-sum/" class="underline font-bold text-[#1e3a5f]">홀짝·합계 분포</a>
         </p>
       </div>
 
@@ -348,7 +349,7 @@
     <section id="guide-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 scroll-mt-28 space-y-4">
       <div>
         <h2 class="text-xl font-extrabold text-slate-900">로또 6/45 당첨 확률과 건전한 이용 가이드</h2>
-        <p class="text-sm text-slate-500 mt-0.5">번호를 고르기 전 알아두면 좋은 공식 기준과 확률 정보입니다.</p>
+        <p class="text-sm text-slate-500 mt-0.5">번호를 고르기 전 알아두면 좋은 공식 기준과 확률 정보입니다. <a href="/guide/probability/" class="underline font-bold text-[#1e3a5f]">당첨 확률 계산 방법</a></p>
       </div>
 
       <div class="overflow-x-auto">
@@ -395,14 +396,14 @@
           <h3 class="font-extrabold text-slate-900 mb-1.5">추첨의 독립성 이해하기</h3>
           <p class="leading-relaxed">
             매주 토요일 오후 8시 45분에 진행되는 로또 추첨은 매 회차 완전히 독립적인 확률로 이루어집니다.
-            역대 통계와 출현 빈도는 번호 선택의 재미를 더하는 참고 자료로 활용해 주세요.
+            역대 통계와 출현 빈도는 번호 선택의 재미를 더하는 참고 자료로 활용해 주세요. <a href="/guide/independence/" class="underline font-bold text-[#1e3a5f]">추첨의 독립성</a> · <a href="/guide/myths/" class="underline font-bold text-[#1e3a5f]">로또 속설 정리</a>
           </p>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
           <h3 class="font-extrabold text-slate-900 mb-1.5">건전한 복권 문화 안내</h3>
           <p class="leading-relaxed">
             복권은 만 19세 이상만 구매 가능하며, 소액으로 즐기는 건전한 여가가 바람직합니다.
-            과몰입 상담이 필요할 경우 한국도박문제예방치유원(국번 없이 <strong>1336</strong>)에서 무료 상담을 받으실 수 있습니다.
+            과몰입 상담이 필요할 경우 한국도박문제예방치유원(국번 없이 <strong>1336</strong>)에서 무료 상담을 받으실 수 있습니다. <a href="/guide/responsible/" class="underline font-bold text-[#1e3a5f]">건전한 이용 가이드</a>
           </p>
         </div>
       </div>
@@ -411,11 +412,13 @@
     <!-- AdSense-Required Policy Footer -->
     <footer class="bg-white rounded-2xl border border-slate-200 p-5 text-center text-xs sm:text-sm text-slate-600 space-y-3">
       <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-bold text-[#1e3a5f]">
-        <button type="button" data-policy="about" class="policy-link hover:underline cursor-pointer">사이트 소개</button>
-        <button type="button" data-policy="privacy" class="policy-link hover:underline cursor-pointer">개인정보처리방침</button>
-        <button type="button" data-policy="terms" class="policy-link hover:underline cursor-pointer">이용약관</button>
-        <button type="button" data-policy="contact" class="policy-link hover:underline cursor-pointer">문의하기</button>
+        <a href="/about/" class="hover:underline">사이트 소개</a>
+        <a href="/privacy/" class="hover:underline">개인정보처리방침</a>
+        <a href="/terms/" class="hover:underline">이용약관</a>
+        <a href="/contact/" class="hover:underline">문의하기</a>
         <a href="/saju/" class="hover:underline">사주 오행 로또번호</a>
+        <a href="/guide/" class="hover:underline">로또 가이드</a>
+        <a href="/guide/faq/" class="hover:underline">자주 묻는 질문</a>
       </div>
       <p class="leading-relaxed text-slate-500">
         본 사이트는 매주 재미로 로또 번호를 추측해 보기 위해 제작된 무료 통계·오락 도구이며, 당첨을 보장하지 않습니다.
