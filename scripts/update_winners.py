@@ -158,7 +158,7 @@ STYLE = '''<style>
 </style>'''
 
 
-def page(path, title, desc, crumb, h1, body, cur):
+def page(path, title, desc, crumb, h1, body, cur, ld=""):
     nav = NAV.format(w=' aria-current="page"' if cur == "w" else "", s=' aria-current="page"' if cur == "s" else "")
     return f'''<!DOCTYPE html>
 <html lang="ko">
@@ -182,7 +182,7 @@ def page(path, title, desc, crumb, h1, body, cur):
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="https://lottogpt.co.kr/{path}">
 <link rel="stylesheet" href="/saju/saju.css?v=20261206d">
-{STYLE}
+{ld}{STYLE}
 </head>
 <body>
 <header class="site-head"><div class="wrap"><a class="brand" href="/">완전무료 로또번호 추첨기<small>· 당첨 소식</small></a>{nav}</div></header>
@@ -195,6 +195,40 @@ def page(path, title, desc, crumb, h1, body, cur):
 </body>
 </html>
 '''
+
+
+def seo_ld(path, name, crumbs):
+    """BreadcrumbList + WebPage JSON-LD (2026-12-21 SEO 보강)."""
+    obj = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "name": name, "url": "https://lottogpt.co.kr/" + path, "inLanguage": "ko",
+         "isPartOf": {"@type": "WebSite", "name": "완전무료 로또번호 추첨기", "url": "https://lottogpt.co.kr/"},
+         "publisher": {"@type": "Organization", "name": "LottoGPT 운영팀"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": "https://lottogpt.co.kr" + u} for i, (n, u) in enumerate(crumbs)]}]}
+    faq = PAGE_FAQ.get(path)
+    if faq:
+        obj["@graph"].append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + '</script>'
+
+
+def seo_faq_html(path):
+    items = "".join(f'<dt><strong>{E(q)}</strong></dt><dd>{E(a)}</dd>' for q, a in PAGE_FAQ[path])
+    return f'<section class="card prose seo-extra"><h2>자주 묻는 질문</h2><dl class="faq">{items}</dl></section>'
+
+
+PAGE_FAQ = {
+    "winners/": [
+        ("로또 1등 당첨 판매점은 어디에서 확인하나요?", "동행복권 공식 홈페이지의 당첨 판매점 조회에서 회차별 1등 배출 판매점을 확인할 수 있습니다. 이 페이지는 그 공개 정보를 회차별로 모아 정리한 것입니다."),
+        ("1등이 많이 나온 판매점에서 사면 당첨 확률이 높아지나요?", "아닙니다. 판매량이 많은 곳일수록 당첨 복권이 나올 기회도 많아지는 판매량 효과가 있을 뿐이며, 어느 판매점에서 사든 한 게임의 1등 확률은 8,145,060분의 1로 같습니다."),
+        ("같은 판매점에서 한 회차에 1등이 여러 건 나올 수도 있나요?", "네. 한 판매점에서 같은 회차에 1등이 여러 건 나온 경우가 있으며, 이 페이지에서는 판매점별로 1등 건수를 합쳐서 표시합니다."),
+    ],
+    "stores/": [
+        ("로또 1등이 가장 많이 나온 판매점은 어디인가요?", "집계 기간 동안 1등 배출 건수가 가장 많은 곳은 이 페이지의 순위 1위에 표시됩니다. 순위는 매주 새 회차가 반영되면 다시 계산됩니다."),
+        ("1등 판매점 순위가 높은 곳에서 사면 유리한가요?", "아닙니다. 순위는 판매량의 영향을 크게 받으며, 어느 판매점에서 사든 한 게임의 1등 확률은 같습니다."),
+        ("자동과 수동 중 어느 쪽이 1등이 더 잘 되나요?", "구매 방식은 당첨 확률을 바꾸지 않습니다. 방식별 1등 건수 차이는 각 방식으로 판매된 복권 수의 차이를 반영하는 것으로 보는 것이 자연스럽습니다."),
+    ],
+}
 
 
 def src_note(updated, lo, hi):
@@ -227,16 +261,21 @@ def build(data, lotto):
         else:
             table = ""
         cards.append(f'<section class="card prose round-card" id="r{n}"><h2>제{n}회 1등 배출 판매점</h2><p class="round-meta">{E(meta)}</p>{table}<p class="note">{E(commentary(n, rows, d))}</p></section>')
+    w_total = sum(x["count"] for r in rounds for x in r["stores"])
     jump = " ".join(f'<a href="#r{r["round"]}">{r["round"]}</a>' for r in rounds[:12])
-    intro = f'''<p class="lead">매주 로또 6/45 1등이 어느 판매점에서 나왔는지 동행복권 공식 당첨 판매점 정보로 정리한 소식입니다. 최신 회차부터 제{hi}회까지 회차별로 판매점 목록과 지역·구매 방식 요약을 함께 보여 드립니다.</p>
+    intro = f'''<p class="lead">매주 로또 6/45 1등이 어느 판매점에서 나왔는지 동행복권 공식 당첨 판매점 정보로 정리한 소식입니다. 최신 회차부터 제{lo}회까지 회차별로 판매점 목록과 지역·구매 방식 요약을 함께 보여 드립니다.</p>
 <section class="card prose"><h2>이 페이지 보는 법</h2>
 <p>표의 '방식'은 동행복권이 표시한 구매 방식(자동·수동·반자동)입니다. 같은 판매점에서 한 회차에 1등이 여러 건 나온 경우 '1등 건수'에 합쳐서 표시합니다. 해설은 해당 회차 데이터를 그대로 계산한 요약입니다.</p>
 <p>1등이 특정 판매점이나 지역에서 나왔다는 사실은 그 판매점의 번호가 더 잘 맞는다는 뜻이 아닙니다. 판매량이 많은 곳일수록 당첨 복권이 나올 기회도 많아지는 '판매량 효과'가 있기 때문입니다. 자세한 설명은 <a href="/stores/">1등 판매점 순위</a>와 <a href="/guide/independence/">추첨의 독립성</a> 글을 참고하세요.</p>
 <p class="small">최근 회차 바로가기: {jump}</p>
-<p><a href="/stores/">1등 배출 판매점 순위·지역별 집계 보기 →</a></p></section>'''
-    body = intro + "\n".join(cards) + f'<section class="card prose">{src_note(updated, lo, hi)}</section>'
+<p><a href="/stores/">1등 배출 판매점 순위·지역별 집계 보기 →</a></p></section>
+<section class="card prose seo-extra"><h2>회차별 1등 당첨 소식을 볼 때 알아 둘 점</h2>
+<p>집계 범위인 제{lo}회~제{hi}회 동안 1등 배출은 모두 {w_total:,}건이었고, 한 회차 평균 약 {w_total / max(1, len(rounds)):.1f}건이었습니다. 회차마다 1등 당첨자 수는 크게 달라지는데, 판매된 복권 수와 1등 조합을 고른 사람이 얼마나 많았는지에 따라 달라지기 때문입니다.</p>
+<p>1등 당첨금은 해당 회차의 1등 배분금을 1등 당첨자 수로 나누어 지급합니다. 그래서 1등 당첨자가 많은 회차일수록 1인당 당첨금은 줄어드는 경향이 있습니다. 회차별 정확한 당첨금과 당첨자 수는 동행복권 공식 당첨결과에서 확인하세요.</p>
+<p>당첨 확률이 궁금하다면 <a href="/guide/probability/">로또 6/45 당첨 확률 계산 방법</a>을, 지난 결과가 다음 회차에 영향을 주지 않는 이유는 <a href="/guide/independence/">추첨의 독립성</a>을, 판매점과 관련된 이야기는 <a href="/guide/myths/">로또 속설 정리</a>를 참고하세요.</p></section>'''
+    body = intro + "\n".join(cards) + seo_faq_html("winners/") + f'<section class="card prose">{src_note(updated, lo, hi)}</section>'
     os.makedirs("winners", exist_ok=True)
-    open("winners/index.html", "w", encoding="utf-8").write(page("winners/", f"로또 1등 당첨 소식 — 회차별 1등 배출 판매점 (제{lo}회~제{hi}회)", f"로또 6/45 1등이 매주 어느 판매점에서 나왔는지 회차별로 정리했습니다. 동행복권 공식 당첨 판매점 정보를 바탕으로 지역 분포와 자동·수동 비율을 함께 보여 드립니다.", '<a href="/">완전무료 로또번호 추첨기</a> › 1등 당첨 소식', "로또 1등 당첨 소식 — 회차별 1등 배출 판매점", body, "w"))
+    open("winners/index.html", "w", encoding="utf-8").write(page("winners/", f"로또 1등 당첨 판매점 회차별 정리 — 제{hi}회 1등 배출점 (제{lo}회~제{hi}회)", f"이번 주 로또 6/45 1등이 어느 판매점에서 나왔는지 제{hi}회부터 회차별로 정리했습니다. 동행복권 공식 당첨 판매점 정보를 바탕으로 지역 분포와 자동·수동 비율을 함께 보여 드립니다.", '<a href="/">완전무료 로또번호 추첨기</a> › 1등 당첨 소식', "로또 1등 당첨 소식 — 회차별 1등 배출 판매점", body, "w", seo_ld("winners/", "로또 1등 당첨 소식 — 회차별 1등 배출 판매점", [("완전무료 로또번호 추첨기", "/"), ("1등 당첨 소식", "/winners/")])))
 
     # stores page
     agg = collections.OrderedDict()
@@ -276,9 +315,15 @@ def build(data, lotto):
 <section class="card prose"><h2>구매 방식별 집계</h2>
 <p>동행복권이 표시한 자동·수동·반자동 구분입니다. 구매 방식도 당첨 확률을 바꾸지 않습니다.</p>
 <table class="wt"><thead><tr><th>방식</th><th class="n">1등 건수</th><th class="n">비율</th></tr></thead><tbody>{ttrs}</tbody></table></section>
+<section class="card prose seo-extra"><h2>순위를 읽을 때 알아 둘 점</h2>
+<p>집계 기간 동안 1등을 한 번 이상 배출한 판매점은 {len(agg):,}곳이고, 1등 배출은 모두 {total:,}건입니다. 판매점 한 곳당 평균 약 {total / max(1, len(agg)):.1f}건입니다. 대부분의 판매점은 집계 기간 동안 1등을 몇 차례 이하로 배출했고, 상위권 판매점은 그중에서도 배출 건수가 많은 곳입니다.</p>
+<p>순위 1위에는 여러 지역 구매가 모이는 온라인 판매 채널이 오를 수 있습니다. 이런 곳은 한 점포가 아니라 많은 구매가 합쳐진 결과이므로, 동네 판매점과 같은 기준으로 비교하기는 어렵습니다.</p>
+<p>판매점 순위는 '지난 기록'이며 다음 회차의 결과를 알려 주지 않습니다. 복권은 가까운 곳에서 편하게 사도 확률에는 차이가 없고, 정해 둔 금액 안에서 가볍게 즐기는 것이 좋습니다.</p>
+<p>관련 가이드: <a href="/guide/">로또 가이드 전체 글</a> · <a href="/guide/responsible/">건전한 복권 이용 가이드</a> · <a href="/guide/faq/">자주 묻는 질문</a></p></section>
+{seo_faq_html("stores/")}
 <section class="card prose">{src_note(updated, lo, hi)}</section>'''
     os.makedirs("stores", exist_ok=True)
-    open("stores/index.html", "w", encoding="utf-8").write(page("stores/", f"로또 1등 배출 판매점 순위와 지역별 집계 (제{lo}회~제{hi}회)", f"로또 6/45 1등을 많이 배출한 판매점 순위와 지역별·구매 방식별 집계입니다. 동행복권 공식 자료 기준이며, 순위가 당첨 확률과 무관한 이유도 설명합니다.", '<a href="/">완전무료 로또번호 추첨기</a> › 1등 판매점 순위', "로또 1등 배출 판매점 순위", sbody, "s"))
+    open("stores/index.html", "w", encoding="utf-8").write(page("stores/", f"로또 1등 판매점 순위 TOP 50 — 지역별·자동·수동 집계 (제{lo}회~제{hi}회)", f"로또 6/45 1등을 많이 배출한 판매점 순위 TOP 50과 지역별·구매 방식별(자동·수동·반자동) 집계입니다. 동행복권 공식 자료 기준이며, 순위가 당첨 확률과 무관한 이유도 설명합니다.", '<a href="/">완전무료 로또번호 추첨기</a> › 1등 판매점 순위', "로또 1등 배출 판매점 순위", sbody, "s", seo_ld("stores/", "로또 1등 배출 판매점 순위", [("완전무료 로또번호 추첨기", "/"), ("1등 판매점 순위", "/stores/")])))
     return lo, hi, total, len(agg)
 
 
