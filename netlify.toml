@@ -1,0 +1,13 @@
+# 기본 Netlify 하위 도메인이 같은 내용을 중복 제공하지 않도록 대표 도메인으로 301 이동.
+# force = true: 해당 경로에 정적 파일이 있어도 리다이렉트가 우선한다.
+[[redirects]]
+  from = "https://lottogpt-co-kr.netlify.app/*"
+  to = "https://lottogpt.co.kr/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://lottogpt-co-kr.netlify.app/*"
+  to = "https://lottogpt.co.kr/:splat"
+  status = 301
+  force = true

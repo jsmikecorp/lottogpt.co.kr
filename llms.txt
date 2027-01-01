@@ -1,0 +1,33 @@
+# 완전무료 로또번호 추첨기 (lottogpt.co.kr)
+
+> 완전무료 로또번호 추첨기(lottogpt.co.kr)는 동행복권이 공개한 로또 6/45 공식 당첨번호 통계를 참고해 재미로 5게임 번호를 뽑는 무료 웹 도구입니다. 회원가입·결제가 없으며, 이름에 'GPT'가 들어 있지만 AI로 당첨번호를 예측하는 서비스가 아닙니다. 어떤 6개 조합이든 1등 확률은 8,145,060분의 1로 같습니다. 운영: LottoGPT 운영팀.
+
+## 주요 페이지
+
+- [로또번호 추첨기 홈](https://lottogpt.co.kr/): 5게임 번호 생성, 번호별 역대 출현 횟수·동반출현·연속번호 통계
+- [로또 가이드](https://lottogpt.co.kr/guide/): 확률·통계·속설 해설 글 모음
+- [1등 당첨 소식](https://lottogpt.co.kr/winners/): 회차별 1등 배출 판매점
+- [1등 판매점 순위](https://lottogpt.co.kr/stores/): 1등 배출 판매점 순위와 지역별 집계
+- [사주 오행 번호](https://lottogpt.co.kr/saju/): 생년월일 기반 재미용 번호 (다른 조합과 당첨 확률 동일)
+
+## 가이드
+
+- [로또 6/45 당첨 확률 계산](https://lottogpt.co.kr/guide/probability/)
+- [로또 추첨은 왜 매번 독립적일까](https://lottogpt.co.kr/guide/independence/)
+- [번호별 출현 횟수 통계 읽는 법](https://lottogpt.co.kr/guide/frequency-myths/)
+- [로또 동반출현번호](https://lottogpt.co.kr/guide/pairs/)
+- [연속번호가 나올 확률](https://lottogpt.co.kr/guide/consecutive/)
+- [홀짝 비율과 번호 합계 분포](https://lottogpt.co.kr/guide/odd-even-sum/)
+- [로또 속설 팩트체크](https://lottogpt.co.kr/guide/myths/)
+- [번호 생성 방식](https://lottogpt.co.kr/guide/how-it-works/)
+- [로또 통계, 어디까지 믿어야 할까?](https://lottogpt.co.kr/guide/how-to-read-lotto-statistics/)
+- [건전한 복권 이용 가이드](https://lottogpt.co.kr/guide/responsible/)
+- [자주 묻는 질문](https://lottogpt.co.kr/guide/faq/)
+
+## 사이트 정보
+
+- [사이트 소개](https://lottogpt.co.kr/about/)
+- [문의하기](https://lottogpt.co.kr/contact/)
+- [개인정보처리방침](https://lottogpt.co.kr/privacy/)
+- [이용약관](https://lottogpt.co.kr/terms/)
+- 데이터 출처: 동행복권 공식 당첨번호 (https://www.dhlottery.co.kr/)

@@ -181,6 +181,14 @@ def page(path, title, desc, crumb, h1, body, cur, ld=""):
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="https://lottogpt.co.kr/{path}">
+<meta property="og:image" content="https://lottogpt.co.kr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="완전무료 로또번호 추첨기 — 역대 당첨 통계 기반 로또 6/45">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{E(title)}">
+<meta name="twitter:description" content="{E(desc)}">
+<meta name="twitter:image" content="https://lottogpt.co.kr/og-image.png">
 <link rel="stylesheet" href="/saju/saju.css?v=20261206d">
 {ld}{STYLE}
 </head>
@@ -275,7 +283,7 @@ def build(data, lotto):
 <p>당첨 확률이 궁금하다면 <a href="/guide/probability/">로또 6/45 당첨 확률 계산 방법</a>을, 지난 결과가 다음 회차에 영향을 주지 않는 이유는 <a href="/guide/independence/">추첨의 독립성</a>을, 판매점과 관련된 이야기는 <a href="/guide/myths/">로또 속설 정리</a>를 참고하세요.</p></section>'''
     body = intro + "\n".join(cards) + seo_faq_html("winners/") + f'<section class="card prose">{src_note(updated, lo, hi)}</section>'
     os.makedirs("winners", exist_ok=True)
-    open("winners/index.html", "w", encoding="utf-8").write(page("winners/", f"로또 1등 당첨 판매점 회차별 정리 — 제{hi}회 1등 배출점 (제{lo}회~제{hi}회)", f"이번 주 로또 6/45 1등이 어느 판매점에서 나왔는지 제{hi}회부터 회차별로 정리했습니다. 동행복권 공식 당첨 판매점 정보를 바탕으로 지역 분포와 자동·수동 비율을 함께 보여 드립니다.", '<a href="/">완전무료 로또번호 추첨기</a> › 1등 당첨 소식', "로또 1등 당첨 소식 — 회차별 1등 배출 판매점", body, "w", seo_ld("winners/", "로또 1등 당첨 소식 — 회차별 1등 배출 판매점", [("완전무료 로또번호 추첨기", "/"), ("1등 당첨 소식", "/winners/")])))
+    open("winners/index.html", "w", encoding="utf-8").write(page("winners/", f"로또 1등 당첨 판매점 — 제{hi}회 1등 배출점 회차별 정리", f"로또 6/45 1등이 나온 판매점을 제{hi}회부터 회차별로 정리했습니다. 동행복권 공식 자료 기준 지역 분포와 자동·수동 비율도 함께 봅니다.", '<a href="/">완전무료 로또번호 추첨기</a> › 1등 당첨 소식', "로또 1등 당첨 소식 — 회차별 1등 배출 판매점", body, "w", seo_ld("winners/", "로또 1등 당첨 소식 — 회차별 1등 배출 판매점", [("완전무료 로또번호 추첨기", "/"), ("1등 당첨 소식", "/winners/")])))
 
     # stores page
     agg = collections.OrderedDict()
@@ -323,7 +331,7 @@ def build(data, lotto):
 {seo_faq_html("stores/")}
 <section class="card prose">{src_note(updated, lo, hi)}</section>'''
     os.makedirs("stores", exist_ok=True)
-    open("stores/index.html", "w", encoding="utf-8").write(page("stores/", f"로또 1등 판매점 순위 TOP 50 — 지역별·자동·수동 집계 (제{lo}회~제{hi}회)", f"로또 6/45 1등을 많이 배출한 판매점 순위 TOP 50과 지역별·구매 방식별(자동·수동·반자동) 집계입니다. 동행복권 공식 자료 기준이며, 순위가 당첨 확률과 무관한 이유도 설명합니다.", '<a href="/">완전무료 로또번호 추첨기</a> › 1등 판매점 순위', "로또 1등 배출 판매점 순위", sbody, "s", seo_ld("stores/", "로또 1등 배출 판매점 순위", [("완전무료 로또번호 추첨기", "/"), ("1등 판매점 순위", "/stores/")])))
+    open("stores/index.html", "w", encoding="utf-8").write(page("stores/", f"로또 1등 판매점 순위 TOP 50 — 지역별·자동·수동 집계", f"로또 6/45 1등을 많이 배출한 판매점 TOP 50과 지역별·자동·수동·반자동 집계입니다. 순위가 당첨 확률과 무관한 이유도 설명합니다.", '<a href="/">완전무료 로또번호 추첨기</a> › 1등 판매점 순위', "로또 1등 배출 판매점 순위", sbody, "s", seo_ld("stores/", "로또 1등 배출 판매점 순위", [("완전무료 로또번호 추첨기", "/"), ("1등 판매점 순위", "/stores/")])))
     return lo, hi, total, len(agg)
 
 

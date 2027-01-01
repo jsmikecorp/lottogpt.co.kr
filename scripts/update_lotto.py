@@ -8,6 +8,7 @@
 - 전체 재구성: python3 scripts/update_lotto.py --rebuild
 """
 import json
+import re
 import os
 import sys
 import time
@@ -138,6 +139,29 @@ def save(history):
         f.write("\n".join(lines) + "\n")
 
 
+INDEX_PATH = os.path.join("index.html")
+BADGE_RE = re.compile(r'(<div id="nextDrawBadge"[^>]*>)제\d+회 대비(</div>)')
+
+
+def sync_next_draw_badge(latest_round):
+    """메인 화면 정적 HTML의 '다음 추첨 예정' 배지를 최신 회차+1로 맞춘다.
+    자바스크립트가 없어도(크롤러 포함) 올바른 회차가 보이도록 하기 위함."""
+    if not os.path.exists(INDEX_PATH):
+        return False
+    with open(INDEX_PATH, "r", encoding="utf-8") as f:
+        html = f.read()
+    new_html, n = BADGE_RE.subn(lambda m: f"{m.group(1)}제{latest_round + 1}회 대비{m.group(2)}", html)
+    if n != 1:
+        print(f"::warning::nextDrawBadge를 {n}개 찾았습니다. 배지를 갱신하지 않았습니다.")
+        return False
+    if new_html != html:
+        with open(INDEX_PATH, "w", encoding="utf-8") as f:
+            f.write(new_html)
+        print(f"다음 추첨 배지를 제{latest_round + 1}회 대비로 갱신했습니다.")
+        return True
+    return False
+
+
 def main():
     rebuild = "--rebuild" in sys.argv
     history = []
@@ -177,6 +201,7 @@ def main():
         print(f"새 회차 없음 (최신 {latest}회).")
 
     current = history[0]["round"]
+    sync_next_draw_badge(current)
     expect = expected_latest_round()
     print(f"저장된 최신 회차: {current}회 / 발표됐어야 할 회차: {expect}회")
     if current < expect:
