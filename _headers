@@ -3,3 +3,11 @@
 
 /favicon.ico
   Content-Type: image/x-icon
+
+# 이미지·아이콘은 7일 캐시 (파일명이 바뀌지 않으므로 장기 immutable은 쓰지 않음)
+/*.png
+  Cache-Control: public, max-age=604800
+/*.ico
+  Cache-Control: public, max-age=604800
+/*.svg
+  Cache-Control: public, max-age=604800

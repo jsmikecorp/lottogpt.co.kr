@@ -4,3 +4,6 @@ Allow: /
 User-agent: Yeti
 Allow: /
 Sitemap: https://lottogpt.co.kr/sitemap.xml
+
+# AI 검색 크롤러도 공개 페이지 수집 허용 (위 User-agent: * 규칙과 동일)
+# Googlebot, Bingbot, Yeti, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended
