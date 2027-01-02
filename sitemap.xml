@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://lottogpt.co.kr/guide/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://lottogpt.co.kr/guide/independence/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -110,13 +110,13 @@
   </url>
   <url>
     <loc>https://lottogpt.co.kr/guide/responsible/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://lottogpt.co.kr/guide/myths/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -142,6 +142,12 @@
     <loc>https://lottogpt.co.kr/stores/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lottogpt.co.kr/guide/discarded-winning-lottery-ticket-wales/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 </urlset>
